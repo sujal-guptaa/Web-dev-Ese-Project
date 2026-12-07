@@ -44,7 +44,7 @@ export async function registerUser(req,res){
         }
 
         const hashedpassword=await bcrypt.hash(password,10);
-        const otpExpiry=new Date(Date.now()+5*60*1000);
+        const otpExpiry=new Date(Date.now()+(5*60*1000));
         const studentId=`ST-${uuidv4().slice(0,8).toUpperCase()}`;
 
         const user=await User.create({
