@@ -16,7 +16,7 @@ const mapUserToFrontend = (user) => {
     name: user.name,
     email: user.email,
     phone: user.phone || "",
-    role: user.role,
+    role: user.roles,
     department: user.department || "General",
     stream: user.stream || "General",
     academicYear: user.year || "1st Year",

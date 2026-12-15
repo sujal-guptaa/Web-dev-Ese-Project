@@ -99,13 +99,13 @@ export async function verifyOtp(req,res){
 
 export async function completeProfile(req,res){
     try {
-        const {email,department,stream,semester,year,rollNo}=req.body;
+        const {email,department,stream,semester, academicYear,rollNo}=req.body;
         if(!email) return res.status(400).json({message:"Email is requried"});
         const user=await User.findOne({email});
         if(!user) return res.status(400).json({message:"User not found"});
         if(!user.isVerified) return res.status(400).json({message:"User not verified"});
 
-        Object.assign(user,{department,stream,semester,year,rollNo, isProfileCompleted:true});
+        Object.assign(user,{department,stream,semester,year: academicYear,rollNo, isProfileCompleted:true});
         await user.save();
         res.status(200).json({
             message:"Profile completed successfully"
@@ -146,7 +146,7 @@ export async function loginUser(req,res){
             });
         }
         
-        const token=jwt.sign({id:user._id,role:user.role},process.env.JWT_SECRET,{expiresIn:"7d"});
+        const token=jwt.sign({id:user._id,role:user.roles},process.env.JWT_SECRET,{expiresIn:"7d"});
         const {password:_, ...userResponse}=user.toObject();
         res.status(200).json({
             success:true,
@@ -188,7 +188,7 @@ export async function updateProfile(req, res) {
     if (email) {
       const normalizedEmail = email.trim().toLowerCase();
       if (normalizedEmail !== user.email.toLowerCase()) {
-        if (user.role === "user") {
+        if (user.roles === "user") {
           return res.status(400).json({ message: "Students are not allowed to change their email address" });
         }
         if (await User.findOne({ email: normalizedEmail, _id: { $ne: user._id } })) {
@@ -229,7 +229,7 @@ export async function updateProfile(req, res) {
 //to get all Student Account(admin)
 export async function getUsers(req,res){
     try {
-        const users=await User.find({role:"user",isVerified:true,isProfileComplete:true}).select("-password");
+        const users=await User.find({roles:"user",isVerified:true,isProfileCompleted:true}).select("-password");
         res.status(200).json({
             success:true,users
         })
@@ -260,7 +260,7 @@ export async function registerAdmin(req, res){
             email:email.trim().toLowerCase(),
             phone,
             password:hashedpassword,
-            role:"admin",
+            roles:"admin",
             isVerified:true
         })
         const {password:_, ...userResponse}=user.toObject();
