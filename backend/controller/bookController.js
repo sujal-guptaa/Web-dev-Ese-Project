@@ -39,7 +39,7 @@ export async function issueManaulBooks(req, res) {
     if (!Array.isArray(books) || books.length === 0) {
       return res.status(400).json({ message: "No book were entered" });
     }
-    const student = await User.findOne({ rollNo: studentDetails.rollNumber });
+    const student = await User.findOne({ rollNumber: studentDetails.rollNumber });
     if (!student)
       return res.status(404).json({
         success: false,
@@ -69,10 +69,10 @@ export async function issueManaulBooks(req, res) {
       clearedFineAmount: 0,
       department: studentDetails.department?.trim() || student.department || "General",
       stream: studentDetails.stream?.trim() || student.stream || "General",
-      year: studentDetails.academicYear?.trim() || student.year || "1st Year",
+      year: studentDetails.academicYear?.trim() || student.academicYear || "1st Year",
       semester: studentDetails.semester?.trim() || student.semester || "Semester 1",
-      rollNumber: studentDetails.rollNumber?.trim() || student.rollNo || "Not assigned",
-      studentId: student.rollNo || `ST-${student._id.toString().slice(-4)}`
+      rollNumber: studentDetails.rollNumber?.trim() || student.rollNumber || "Not assigned",
+      studentId: student.rollNumber || `ST-${student._id.toString().slice(-4)}`
     })));
 
     res.status(201).json({

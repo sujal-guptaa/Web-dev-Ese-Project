@@ -27,8 +27,14 @@ const userSchema=new mongoose.Schema({
     department:String,
     stream:String,
     semester:String,
-    year:String,
-    rollNo:String,
+    academicYear:{
+        type:String,
+        trim: true,
+    },
+    rollNumber:{
+        type:String,
+        trim: true,
+    },
     isProfileCompleted:{
         type:Boolean,
         default:false

@@ -8,11 +8,11 @@ export async function searchStudentByRoll(req,res){
         }
         const rollRegex=new RegExp(roll,"i");
         const students=await User.find({
-            role:"user",
+            roles:"user",
             isProfileCompleted:true,
-            rollNo:{$regex:rollRegex}
+            rollNumber:{$regex:rollRegex}
         })
-        .select("name email department stream semester year rollNo")
+        .select("name email department stream semester academicYear rollNumber")
         .limit(12)
 
         const mappedStudents = students.map((student) => ({
@@ -20,9 +20,9 @@ export async function searchStudentByRoll(req,res){
             email: student.email,
             department: student.department || "",
             stream: student.stream || "",
-            academicYear: student.year || "",
+            academicYear: student.academicYear || "",
             semester: student.semester || "",
-            rollNumber: student.rollNo || "",
+            rollNumber: student.rollNumber || "",
         }));
 
         res.status(200).json({

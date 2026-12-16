@@ -19,9 +19,9 @@ const mapUserToFrontend = (user) => {
     role: user.roles,
     department: user.department || "General",
     stream: user.stream || "General",
-    academicYear: user.year || "1st Year",
+    academicYear: user.academicYear || "1st Year",
     semester: user.semester || "Semester 1",
-    rollNumber: user.rollNo || "",
+    rollNumber: user.rollNumber || "",
     studentId: user.studentId || `ST-${user._id.slice(-6)}`,
     createdAt: user.createdAt,
   };
@@ -291,8 +291,8 @@ export const AuthProvider = ({ children }) => {
           department,
           stream,
           semester,
-          year: academicYear,
-          rollNo: rollNumber,
+          academicYear,
+          rollNumber,
         }),
       });
 

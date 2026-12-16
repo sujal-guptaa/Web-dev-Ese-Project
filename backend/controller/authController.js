@@ -99,13 +99,13 @@ export async function verifyOtp(req,res){
 
 export async function completeProfile(req,res){
     try {
-        const {email,department,stream,semester, academicYear,rollNo}=req.body;
+        const {email,department,stream,semester, academicYear,rollNumber}=req.body;
         if(!email) return res.status(400).json({message:"Email is requried"});
         const user=await User.findOne({email});
         if(!user) return res.status(400).json({message:"User not found"});
         if(!user.isVerified) return res.status(400).json({message:"User not verified"});
 
-        Object.assign(user,{department,stream,semester,year: academicYear,rollNo, isProfileCompleted:true});
+        Object.assign(user,{department,stream,semester, academicYear,rollNumber, isProfileCompleted:true});
         await user.save();
         res.status(200).json({
             message:"Profile completed successfully"
@@ -209,8 +209,8 @@ export async function updateProfile(req, res) {
     if (department) user.department = department;
     if (stream) user.stream = stream;
     if (semester) user.semester = semester;
-    if (academicYear) user.year = academicYear;
-    if (rollNumber) user.rollNo = rollNumber;
+    if (academicYear) user.academicYear = academicYear;
+    if (rollNumber) user.rollNumber = rollNumber;
     const userResponse = await User.findById(user._id)
     .select("-password");
     await user.save();
